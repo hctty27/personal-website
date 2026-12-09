@@ -12,3 +12,14 @@ jobs:
           node-version: 24
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - name: Verify static pages
+        run: |
+          for page in index.html build/index.html explore/index.html journal/index.html about/index.html 404.html; do
+            test -s "dist/$page"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
