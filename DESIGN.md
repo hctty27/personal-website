@@ -9,3 +9,7 @@ Derived from the editorial principles in [Cursor DESIGN.md](https://getdesign.md
 - Accessible landmarks, visible keyboard focus, responsive layouts, respect reduced-motion. No fake activity or personal data.
 - Dark mode: respect system preference and provide explicit toggle.
 - AI: disclose AI identity; public-only knowledge; never expose private data or secrets.
+
+## Editorial refinement
+
+Use the exported GetDesign Cursor reference tokens in `src/styles/cursor-reference.css` for spacing (80px desktop section rhythm), small controls, typography scale, and radii. Do not use the Cursor orange or proprietary fonts: retain the site's natural palette and system typography. The homepage opens with a restrained magazine-style title, panoramic original SVG landscape, asymmetrical content grid, and a clear distinction between illustrations and actual travel photography. No external image requests or invented travel records.
