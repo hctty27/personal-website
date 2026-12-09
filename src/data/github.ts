@@ -5,7 +5,7 @@ export async function getProjects(){
     try {
       const slug=new URL(project.url).pathname.slice(1);
       const response=await fetch('https://api.github.com/repos/'+slug,{
-        headers:{Accept:'application/vnd.github+json','User-Agent':'CHENG-personal-website'},signal:AbortSignal.timeout(3500)
+        headers:{Accept:'application/vnd.github+json','User-Agent':'HCSI-personal-website'},signal:AbortSignal.timeout(3500)
       });
       if(!response.ok)throw new Error('GitHub unavailable');
       const data=await response.json();

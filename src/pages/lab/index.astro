@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="实验室" description="HCSI Lab · AI 与软件工程探索"><section class="page-head"><p class="eyebrow">HCSI LAB</p><h1>从未知到可能。</h1><p class="lead">围绕人工智能、开发者工具和软件工程进行探索。</p></section><section class="section"><h2>探索方向</h2><div class="grid">{[{title:'AI Agents',desc:'智能体、工具调用与自动化工作流。'},{title:'MCP',desc:'连接模型与外部工具的开放协议。'},{title:'Model Applications',desc:'模型推理、本地部署与应用集成。'},{title:'Developer Tools',desc:'面向开发和运维的实用工具。'}].map(item=><article class="tile"><p class="eyebrow">RESEARCH INTEREST</p><h3>{item.title}</h3><p>{item.desc}</p></article>)}</div><p class="data-note">这里展示探索方向，不代表已发布的研究成果或产品能力。</p></section></Base>
