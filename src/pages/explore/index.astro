@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const entries=(await getCollection('explore',({data})=>!data.draft)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+---
+<Base title="山野" description="旅行、徒步与摄影"><section class="page-head"><p class="eyebrow">02 / EXPLORE</p><h1>山野之间。</h1><p class="lead">在路上，寻找不同的风景。</p></section><section class="section"><h2>足迹与记录</h2>{entries.length?<div class="grid">{entries.map(e=><a class="tile" href={`/explore/${e.id}/`}><h3>{e.data.title}</h3><p>{e.data.description}</p></a>)}</div>:<div class="empty"><p>第一段旅行记录尚未发布。</p><p>路线、照片与故事将在确认后陆续加入。</p></div>}</section></Base>
