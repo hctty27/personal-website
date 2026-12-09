@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+---
+<Base>
+<section class="home-intro">
+  <div class="intro-kicker"><span class="quiet-dot"></span> PERSONAL JOURNAL <span class="edition">VOL. 01 — CHENG.</span></div>
+  <h1>去风经过的地方<span>。</span></h1>
+  <div class="intro-bottom"><p>以代码创造，以脚步探索。<br/><span>一个关于技术、山野与日常思考的个人空间。</span></p><a class="cta" href="#discover">探索我的世界 <span aria-hidden="true">↘</span></a></div>
+</section>
+<figure class="hero-figure">
+ <div class="panorama"><svg viewBox="0 0 1200 490" preserveAspectRatio="xMidYMid slice" role="img" aria-label="原创插画：日出时分，群山与蜿蜒的小路">
+ <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#bdc7bc"/><stop offset="1" stop-color="#f1e8cf"/></linearGradient><linearGradient id="foreground" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#526b56"/><stop offset="1" stop-color="#283f35"/></linearGradient></defs>
+ <rect width="1200" height="490" fill="url(#sky)"/><circle cx="876" cy="129" r="61" fill="#f5e9c9"/>
+ <path d="M0 280 100 221 203 254 353 101 422 176 472 156 600 255 760 128 815 165 888 212 969 178 1200 302V490H0Z" fill="#a4b0a2"/>
+ <path d="M0 330 149 205 265 281 372 222 510 314 653 193 735 260 895 210 1030 290 1200 220V490H0Z" fill="#7d9582"/>
+ <path d="M0 385 120 292 242 341 390 280 510 342 620 290 733 372 920 265 1035 340 1200 295V490H0Z" fill="#637c67"/>
+ <path d="M0 409 175 341 310 403 441 361 600 426 770 349 885 408 1050 352 1200 396V490H0Z" fill="url(#foreground)"/>
+ <path d="M680 490 C595 462 723 429 652 409 S620 389 653 381" stroke="#c7b69a" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <g fill="#354f3d">{[35,70,100,1080,1120,1160].map((x,i)=><path d={`M${x} 440 l${-12-i*2} 0 l${12+i*2} -${42+i*3} l${12+i*2} ${42+i*3}Z`}/>)}</g>
+ </svg></div><figcaption><span>FIG. 01 — 山野之间 / BETWEEN CODE AND NATURE</span><span>原创插画 · 非实地摄影</span></figcaption>
+</figure>
+<section id="discover" class="section discovery"><div class="section-heading"><div><p class="eyebrow">01 — A LIFE IN PROGRESS</p><h2>持续创造，持续探索。</h2></div><p>一些作品，一些风景，<br/>以及路上的所见所想。</p></div>
+<div class="editorial-grid">
+ <article class="tile project-tile"><p class="eyebrow">01 / BUILD</p><h3>创造一些东西</h3><p>把想法变成可以使用的作品。</p><div class="project-list">{projects.map(p=><a href={p.url}><span><strong>{p.name}</strong><small>{p.tags[0]} · {p.tags[1]}</small></span><span aria-hidden="true">↗</span></a>)}</div><a class="more" href="/build/">查看全部作品 ↗</a></article>
+ <a class="tile outdoor" href="/explore/"><p class="eyebrow">02 / EXPLORE</p><div class="contours" aria-hidden="true"><svg viewBox="0 0 300 130" fill="none" stroke="currentColor">{[0,1,2,3,4,5,6].map(i=><ellipse cx="200" cy="65" rx={32+i*21} ry={13+i*10} transform="rotate(-17 200 65)"/>)}</svg></div><h3>山野之间</h3><p>世界很大，慢慢走。</p><span class="more">探索足迹 ↗</span></a>
+ <a class="tile journal-tile" href="/journal/"><p class="eyebrow">03 / JOURNAL</p><h3>记录与思考</h3><p>关于技术、生活与成长的只言片语。</p><span class="more">阅读随笔 ↗</span></a>
+ <article class="tile ai-tile"><p class="eyebrow">04 / AI LAB</p><h3>另一个我。</h3><p>未来，一个仅基于公开资料的 AI 对话入口。</p><span class="status">尚未开放</span></article>
+</div></section>
+<section class="section closing"><p class="eyebrow">02 — THE PERSON BEHIND THE CODE</p><h2>在代码与山野之间。</h2><a class="more" href="/about/">关于这个网站与我 ↗</a></section>
+</Base>

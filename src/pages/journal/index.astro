@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const entries=(await getCollection('journal',({data})=>!data.draft)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+---
+<Base title="随笔" description="技术、生活与思考"><section class="page-head"><p class="eyebrow">03 / JOURNAL</p><h1>记录与思考。</h1><p class="lead">写下值得留下的东西。</p></section><section class="section"><h2>最新文章</h2>{entries.length?<div class="article-list">{entries.map(e=><a href={`/journal/${e.id}/`}><time datetime={e.data.date.toISOString()}>{e.data.date.toISOString().slice(0,10)}</time><h3>{e.data.title}</h3><p>{e.data.description}</p></a>)}</div>:<div class="empty"><p>还没有公开文章。</p><p>技术笔记与生活随笔将持续整理。</p></div>}</section></Base>

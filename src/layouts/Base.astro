@@ -1,0 +1,12 @@
+---
+import '../styles/global.css';
+const {title='去风经过的地方',description='以代码创造，以脚步探索。'}=Astro.props;
+const links=[['/','首页'],['/build/','创造'],['/explore/','山野'],['/journal/','随笔'],['/about/','关于']];
+const path=Astro.url.pathname;
+---
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="icon" href="/favicon.svg"/><meta name="color-scheme" content="light dark"/><title>{title} · CHENG.</title><script is:inline>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script></head><body>
+<a class="skip" href="#main">跳到正文</a><header class="nav"><a class="brand" href="/" aria-label="CHENG 首页">CHENG<span>.</span></a><nav aria-label="主导航">{links.map(([href,label])=><a href={href} aria-current={(href==='/'?path==='/':path.startsWith(href))?'page':undefined}>{label}</a>)}</nav><button id="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button></header>
+<main id="main"><slot/></main><footer><span>CHENG. · Stay curious. Keep exploring.</span><a href="https://github.com/hctty27">GitHub ↗</a></footer>
+<script>const button=document.querySelector('#theme');const root=document.documentElement;function dark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}function sync(){button?.setAttribute('aria-pressed',String(dark()))}sync();button?.addEventListener('click',()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}sync()});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);</script>
+</body></html>
