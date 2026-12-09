@@ -1,0 +1,6 @@
+---
+import '../styles/global.css';
+export function getStaticPaths(){return [{section:'build',title:'创造'},{section:'explore',title:'山野'},{section:'journal',title:'随笔'},{section:'about',title:'关于'}].map(({section,title})=>({params:{section},props:{title}}));}
+const {title}=Astro.props;
+---
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} · CHENG.</title></head><body><header class="nav"><a class="brand" href="/">CHENG.</a><a href="/">返回首页</a></header><main><section class="hero-copy"><p class="eyebrow">WORK IN PROGRESS</p><h1>{title}</h1><p>这个栏目正在建设中。</p></section></main><footer>CHENG.</footer></body></html>
