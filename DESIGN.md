@@ -1,13 +1,12 @@
 # HCSI — HC 超级智能 / HC Superintelligence
 
-Personal technology brand, not a claim of achieved superintelligence. Build beyond intelligence / 创造，不止于智能。
+Build beyond intelligence / 创造，不止于智能。 A personal technology brand; not a claim of achieved superintelligence.
 
-Reference: [Vercel DESIGN.md](https://getdesign.md/vercel/design-md). The full reference is saved in design/vercel-reference.md; exported tokens in src/styles/vercel-reference.css. The following original brand rules take precedence.
+Primary reference: [Linear](https://getdesign.md/linear.app/design-md) for disciplined software presentation, surface hierarchy and restrained typography. Secondary reference: [Apple](https://getdesign.md/apple/design-md) for product-led, spacious editorial composition. Prior Vercel reference is retained for history.
 
-- Default dark: canvas #0a0c0d, panel #111516, ink #f2f5f3, secondary #a2ada7, border #28312d, accent #79e2ad. Light mode: #fafafa, #ffffff, #171717, #4d4d4d, #dedede, #167447. No broad brand-colored chrome.
-- System sans typography, Geist when installed, CJK system fallback; technical labels use system monospace. No external font requests. Strong, tightly tracked headings with readable CJK spacing.
-- Original HCSI geometric monogram; monochrome precise layout, emerald accent reserved for the hero, links and meaningful indicators. Hero uses local SVG orbital illustration, not a simulation or actual AI status.
-- Thin borders, 12px panels, pill-shaped major CTA, 6px controls, large section spacing. Use Vercel reference tokens for sizing and rhythm. No excessive glass, heavy glow or animation.
-- Products, Lab, Journal, About; HC AI is explicitly planned, not a working assistant. Existing build route remains supported, travel archive remains under /explore/ as 去风经过的地方.
-- Respect keyboard navigation, contrast, responsive layout, explicit theme preference and reduced motion.
-- Only show real public project links and build-time GitHub statistics. No invented research breakthroughs, customers, benchmarks, or releases. No private material in the public repo.
+- Graphite #08090B, panel #101216, silver-white #F4F5F7, text secondary #A0A5AF, border #252830, restrained silver-blue #DCE6F4. Light theme #F8F9FA. No neon green, generic grid backgrounds, or decorative rings.
+- Large editorial typography, generous whitespace, 96px section rhythm, 12–16px radii, subtle hairlines. Local system sans and mono; no external fonts.
+- Hero has original local abstract filament SVG and asymmetric composition. Products take priority: OpenShell's actual public screenshot, CloudCut explicitly labeled conceptual illustration, no claim of public binary distribution.
+- Keep existing routes and content; research and HC AI remain planning pages. Do not fabricate metrics or customer claims. GitHub statistics at build time, graceful fallback.
+- Respect keyboard focus, readable mobile layouts, reduced motion, and persisted theme selection. No new runtime dependencies.
+- Asset provenance: public OpenShell repository at commit 3c11b61872d3878972e54fdad82aaff5cceb746a, docs/screenshots/01-workspace-overview.png, mirrored unchanged to public/images/openshell-workspace.png.
