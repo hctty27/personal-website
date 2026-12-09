@@ -14,7 +14,7 @@ jobs:
       - run: npm run build
       - name: Verify static pages
         run: |
-          for page in index.html build/index.html explore/index.html journal/index.html about/index.html 404.html; do
+          for page in index.html build/index.html explore/index.html journal/index.html about/index.html lab/index.html ai/index.html 404.html; do
             test -s "dist/$page"
           done
       - uses: actions/upload-artifact@v4
