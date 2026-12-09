@@ -1,14 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects } from '../data/projects';
+import { getProjects } from '../data/github';
+const projects=await getProjects();
+const shell=projects.find(p=>p.name==='OpenShell');
+const cut=projects.find(p=>p.name==='CloudCut');
 ---
 <Base>
-<section class="tech-hero">
-<div class="hero-grid" aria-hidden="true"></div>
-<div class="orbital" aria-hidden="true"><svg viewBox="0 0 520 520" fill="none"><defs><radialGradient id="glow"><stop stop-color="#79e2ad" stop-opacity=".18"/><stop offset="1" stop-color="#79e2ad" stop-opacity="0"/></radialGradient></defs><circle cx="260" cy="260" r="245" fill="url(#glow)"/><g stroke="currentColor" stroke-width="1">{[75,115,155,195,235].map(r=><circle cx="260" cy="260" r={r} opacity=".23"/>)}{[0,45,90,135].map(a=><ellipse cx="260" cy="260" rx="235" ry="76" transform={`rotate(${a} 260 260)`} opacity=".4"/>)}</g><g fill="#79e2ad"><circle cx="260" cy="25" r="3"/><circle cx="455" cy="260" r="4"/><circle cx="145" cy="260" r="3"/><circle cx="260" cy="375" r="3"/></g><circle cx="260" cy="260" r="62" stroke="currentColor" stroke-opacity=".55"/><path stroke="currentColor" stroke-width="2" d="M228 235v50m0-25h30m0-25v50m38-50h-20v50h20"/></svg></div>
-<div class="hero-copy-tech"><p class="eyebrow"><span class="accent-dot"></span> HC SUPERINTELLIGENCE / HCSI</p><h1>创造，<br/>不止于<span>智能。</span></h1><p class="lead">探索人工智能、软件工程与开源创造的边界。<br/>把想法变成真正有用的产品。</p><div class="hero-actions"><a class="cta" href="/build/">探索产品 <span aria-hidden="true">↗</span></a><a class="secondary-button" href="/lab/">进入实验室 <span aria-hidden="true">→</span></a></div><p class="hero-note">BUILD BEYOND INTELLIGENCE.</p></div>
+<div class="premium-home">
+<section class="signature-hero">
+  <div class="signature-top"><span>HCSI — INDEPENDENT TECHNOLOGY</span><span>OPEN SOURCE / AI / SOFTWARE</span></div>
+  <div class="signature-art" aria-hidden="true"><img src="/images/signature-filament.svg" alt="" width="900" height="430" fetchpriority="high"/></div>
+  <div class="signature-copy"><p class="signature-label"><span class="micro-mark"></span> HC SUPERINTELLIGENCE</p><h1>创造，<br/>不止于智能。</h1><p class="signature-lead">独立开发、开源软件与人工智能。<br/>探索技术的可能，创造真正有用的产品。</p><div class="hero-actions"><a class="cta" href="/build/">探索我们的作品 <span aria-hidden="true">↗</span></a><a class="quiet-link" href="/lab/">了解 HCSI Lab <span aria-hidden="true">→</span></a></div></div>
+  <div class="signature-bottom"><span>BUILD BEYOND INTELLIGENCE.</span><a href="#work" aria-label="向下浏览作品">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
 </section>
-<section class="section"><div class="section-heading"><div><p class="eyebrow">01 / PRODUCTS</p><h2>为创造而构建。</h2></div><a class="more" href="/build/">全部产品 ↗</a></div><div class="grid">{projects.map((p,i)=><article class="tile product-card"><div class="product-symbol" aria-hidden="true">{i===0?'›_':'⌑'}</div><p class="eyebrow">OPEN SOURCE / {String(i+1).padStart(2,'0')}</p><h3>{p.name}</h3><p>{p.description}</p><div class="tags">{p.tags.map(t=><span>{t}</span>)}</div><a class="more" href={p.url}>查看项目 ↗</a></article>)}</div></section>
-<section class="section"><div class="section-heading"><div><p class="eyebrow">02 / EXPLORE</p><h2>持续探索的实验室。</h2></div></div><div class="grid"><a class="tile lab-card" href="/lab/"><p class="eyebrow">HCSI LAB</p><h3>从未知到可能。</h3><p>智能体、模型应用、MCP 与软件工程实验。</p><span class="more">探索实验室 ↗</span></a><a class="tile ai-card" href="/ai/"><p class="eyebrow"><span class="accent-dot"></span> HC AI / ROADMAP</p><h3>下一站，智能。</h3><p>面向公开项目和知识的 AI 助手，目前尚未开放。</p><span class="more">了解 HC AI ↗</span></a></div></section>
-<section class="section closing"><div><p class="eyebrow">03 / JOURNAL & LIFE</p><h2>技术之外，仍有世界。</h2><p class="lead">记录思考，也记录风经过的地方。</p></div><div class="hero-actions"><a class="secondary-button" href="/journal/">阅读随笔 ↗</a><a class="secondary-button" href="/explore/">去风经过的地方 ↗</a></div></section>
+<section id="work" class="section work-section">
+  <div class="editorial-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2>好的工具，<br/>让创造更自由。</h2></div><p>从真实需求出发，用软件解决问题。<br/><a class="quiet-link" href="/build/">浏览所有产品 ↗</a></p></div>
+  {shell&&<article class="feature-product"><div class="feature-copy"><div class="feature-meta"><span>01 — DEVELOPER TOOLS</span><span class="project-label">OPEN SOURCE</span></div><h3>OpenShell</h3><p class="feature-tagline">专注于远程开发的<br class="desktop-only"/> SSH 工作空间。</p><p>{shell.description}</p><div class="feature-links"><a class="cta" href="https://github.com/hctty27/openshell/releases/latest">Windows 下载 ↗</a><a class="quiet-link" href={shell.url}>GitHub ↗</a></div>{shell.stats&&<p class="project-stats">{shell.stats.stars} Stars · {shell.stats.forks} Forks</p>}</div><figure class="product-figure"><div class="product-window"><div class="window-top"><span>OpenShell / Workspace</span><span>— □ ×</span></div><img src="/images/openshell-workspace.png" alt="OpenShell 官方公开截图：SSH 会话、终端、SFTP 与 AI 工作区" loading="lazy" decoding="async"/></div><figcaption>OpenShell · 实际软件界面</figcaption></figure></article>}
+  {cut&&<article class="feature-product cloud-feature"><div class="feature-copy"><div class="feature-meta"><span>02 — MEDIA TOOLS</span><span class="project-label">个人使用候选版</span></div><h3>CloudCut</h3><p class="feature-tagline">让云端素材与<br class="desktop-only"/>本地剪辑自然衔接。</p><p>{cut.description}</p><div class="feature-links"><a class="quiet-link" href={cut.url}>了解项目 ↗</a></div>{cut.stats&&<p class="project-stats">{cut.stats.stars} Stars · {cut.stats.forks} Forks</p>}</div><div class="cut-visual" aria-hidden="true"><img src="/images/cloudcut-concept.svg" alt="" width="600" height="320" loading="lazy"/><span>工作流概念示意 · 非软件截图</span></div></article>}
+</section>
+<section class="section research-section"><div class="editorial-heading"><div><p class="eyebrow">02 / INTELLIGENCE</p><h2>探索智能的下一步。</h2></div><p>从模型到工具，从想法到实践。</p></div><div class="research-list">
+<a href="/lab/"><span class="research-number">01</span><span><strong>HCSI Lab</strong><small>智能体 · MCP · 模型应用 · 开发工具</small></span><span class="research-arrow">↗</span></a>
+<a href="/ai/"><span class="research-number">02</span><span><strong>HC AI <small class="inline-status">规划中</small></strong><small>面向公开作品与知识的个人智能助手</small></span><span class="research-arrow">↗</span></a>
+</div></section>
+<section class="section closing premium-closing"><div><p class="eyebrow">03 / BEYOND TECHNOLOGY</p><h2>技术之外，仍有世界。</h2><p class="lead">记录思考，也记录风经过的地方。</p></div><div class="hero-actions"><a class="quiet-link" href="/journal/">阅读随笔 ↗</a><a class="quiet-link" href="/explore/">去风经过的地方 ↗</a></div></section>
+</div>
 </Base>
